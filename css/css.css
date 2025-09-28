@@ -1,0 +1,449 @@
+/* Importar tipografías desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Bodoni+Moda:wght@600&display=swap');
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff; /* fondo blanco */
+  color: #000000; /* texto negro */
+  font-family: 'Roboto', sans-serif; /* tipografía base */
+  line-height: 1.6;
+}
+
+/* Navegador */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff; /* fondo blanco */
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.navbar .logo img {
+  max-height: 40px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #000000; /* letras negras */
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: #555555;
+}
+
+/* Botón outline para 'Trabaja con nosotros' */
+.btn-outline {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.08s ease;
+}
+
+.btn-outline:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Título principal */
+h1 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 6.75rem; /* aumentado otro 50% (total) */
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.highlight {
+  font-weight: 700; /* negrita */
+  font-style: italic; /* cursiva */
+}
+
+/* Galería */
+.gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Estilos para el carrusel */
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem auto;
+  max-width: 900px;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease;
+  width: 100%;
+}
+
+.carousel {
+  --carousel-gap: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease;
+  width: 100%;
+  gap: var(--carousel-gap);
+}
+
+.carousel-track a {
+  flex: 0 0 calc((100% - (var(--carousel-gap) * 2)) / 3); /* 3 imágenes visibles por defecto */
+  display: block;
+}
+
+.carousel-track img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent; /* sin fondo */
+  color: #fff;
+  border: none;
+  padding: 0.2rem 0.6rem;
+  font-size: 2.2rem;
+  cursor: pointer;
+  z-index: 5;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+.carousel-btn.prev { left: 8px; }
+.carousel-btn.next { right: 8px; }
+
+.carousel-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* En pantallas pequeñas, que los botones sean más pequeños */
+@media (max-width: 600px) {
+  .carousel { max-width: 100%; }
+  .carousel-btn { font-size: 1.5rem; padding: 0.3rem 0.6rem; }
+}
+
+/* Carrusel responsive: 2 imágenes en tablet, 1 en móvil */
+@media (max-width: 900px) {
+  .carousel-track a {
+    flex: 0 0 calc((100% - var(--carousel-gap)) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel-track a {
+    flex: 0 0 100%;
+  }
+}
+
+/* Titular responsive */
+@media (max-width: 1200px) {
+  h1 { font-size: 5rem; }
+}
+
+@media (max-width: 900px) {
+  h1 { font-size: 3.5rem; }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 3.3rem; margin: 1rem 0; }
+}
+
+/* Navbar responsive: apilar links bajo logo */
+@media (max-width: 800px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .navbar .logo img { max-height: 48px; }
+}
+
+/* Footer */
+/* Footer */
+footer {
+  background-color: #000000; /* negro puro */
+  color: #ffffff;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: space-between; /* texto a la izquierda, logos a la derecha */
+  align-items: center;
+  gap: 1rem;
+  text-align: left; /* aseguramos que el texto quede a la izquierda */
+}
+
+/* Si el HTML tiene un párrafo o div para el texto dentro del footer, se ajustará automáticamente.
+   Si actualmente el texto está sin envolver, considera ponerlo dentro de un <p class="footer-text">...</p> */
+
+footer .social-icons {
+  margin: 0; /* removemos el margin vertical para que no rompa la alineación */
+}
+
+/* Mover los iconos al final (derecha) en escritorio mediante order */
+.social-icons {
+  order: 2;
+}
+
+footer .social-icons a {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin: 0 0.5rem;
+  transition: color 0.3s ease;
+}
+
+footer .social-icons a:hover {
+  color: #aaaaaa;
+}
+
+/* Responsive: en pantallas pequeñas apilar verticalmente */
+@media (max-width: 600px) {
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  footer .social-icons {
+    margin-top: 1rem;
+  }
+}
+
+/* Estilos para el texto del footer cuando queremos que esté a la derecha */
+.footer-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* mantener el texto en la izquierda */
+  gap: 0.25rem;
+}
+
+/* En pantallas pequeñas, que el texto se centre bajo los iconos */
+@media (max-width: 600px) {
+  .footer-text {
+    align-items: center;
+  }
+}
+
+/* Estilos para páginas de proyecto: imagen a la izquierda, texto a la derecha */
+.proyecto {
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+}
+
+.proyecto h1 {
+  font-size: 4rem; /* grande pero no tan enorme como el h1 global del sitio */
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.proyecto-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.proyecto-content img {
+  width: 48%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.proyecto-texto {
+  width: 52%;
+}
+
+.proyecto-texto p {
+  color: #222;
+  font-size: 1.05rem;
+}
+
+/* Responsive: en pantallas pequeñas apilar verticalmente */
+@media (max-width: 900px) {
+  .proyecto h1 { font-size: 3.2rem; }
+  .proyecto-content { flex-direction: column; }
+  .proyecto-content img, .proyecto-texto { width: 100%; }
+}
+
+/* --- Estilos extraídos de contacta.html (página de contacto) --- */
+body.contacta {
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  font-size: 150%; /* aumentar tamaño de texto un 150% manteniendo el formato */
+}
+
+body.contacta a { color: #fff; }
+body.contacta a:hover { color: #ddd; }
+
+body.contacta .navbar { background: #000; border-bottom: none; }
+
+body.contacta .btn-primary {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 2px solid #fff;
+  transition: background 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+}
+
+body.contacta .btn-primary:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+body.contacta .social-icons a { color: #fff; margin-right: 0.5rem; }
+body.contacta .social-icons a:hover { color: #ccc; }
+
+/* Asegurar contraste en los textos de contacto */
+body.contacta .contact-info p { color: #fff; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  text-align: left; /* justificar a la izquierda en escritorio */
+}
+
+.contact-grid .hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* contenido a la izquierda */
+  gap: 1rem;
+}
+
+.contact-grid .hero h1 { margin: 0; font-size: 5.4rem; text-align: left; width: 100%; }
+.contact-grid .hero .btn-primary { align-self: flex-start; }
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-end; /* información a la derecha */
+}
+
+.contact-info a { color: #fff; }
+
+.contact-grid p,
+.contact-info p {
+  line-height: 1.2;
+}
+
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .contact-grid .hero { align-items: center; }
+  .contact-info { align-items: center; }
+}
+
+/* --- Estilos extraídos de galeria.html (masonry) --- */
+.masonry {
+  column-count: 3;
+  column-gap: 1rem;
+  max-width: 1200px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+}
+
+.masonry-item {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 1rem;
+  break-inside: avoid;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+
+.masonry-item:hover img { transform: scale(1.03); }
+
+.masonry-item.tall img { height: 420px; }
+.masonry-item.medium img { height: 300px; }
+.masonry-item.short img { height: 180px; }
+
+.masonry-item a { color: inherit; text-decoration: none; display:block; }
+
+@media (max-width: 900px) {
+  .masonry { column-count: 2; }
+}
+
+@media (max-width: 600px) {
+  .masonry { column-count: 1; }
+}
+
+.gallery-header { text-align: center; margin-top: 1.5rem; }
+.gallery-header h1 { font-size: 4rem; margin-bottom: .25rem; }
+.gallery-header p { color: #666; }
+
+
